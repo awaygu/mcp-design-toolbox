@@ -1,0 +1,59 @@
+{
+  "name": "feishu-mcp",
+  "version": "0.0.1",
+  "description": "MCP server: 结构化读取飞书多维表格（Bitable）内容（Cookie 直调 Web 接口），支持按表/视图/字段/条件筛选取数、大结果落盘与附件下载",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "feishu-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "feishu",
+    "lark",
+    "bitable"
+  ],
+  "author": {
+    "name": "awaygu",
+    "url": "https://github.com/awaygu"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awaygu/mcp-design-toolbox.git",
+    "directory": "feishu-mcp"
+  },
+  "homepage": "https://github.com/awaygu/mcp-design-toolbox/tree/main/feishu-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/awaygu/mcp-design-toolbox/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}

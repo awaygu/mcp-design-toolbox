@@ -4,8 +4,8 @@
 
 **让 AI Coding Agent 读懂设计稿、产品原型与多语言翻译表**
 
-蓝湖 · 腾讯 CoDesign · 石墨文档 —— 把国内团队日常开发里的「设计资产」，
-变成 AI 编码助手可直接消费的结构化数据，形成 **「需求 → 设计 → 文案」** 的 MCP 数据供给闭环。
+蓝湖 · 腾讯 CoDesign · 石墨文档 · 飞书多维表格 —— 把国内团队日常开发里的「设计资产」与「协作表格」，
+变成 AI 编码助手可直接消费的结构化数据，形成 **「需求 → 设计 → 文案 → 记录」** 的 MCP 数据供给闭环。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A518-brightgreen)](https://nodejs.org/)
@@ -21,12 +21,13 @@
 | **[lanhu-design-mcp](./lanhu-design-mcp/)** [![npm](https://img.shields.io/npm/v/lanhu-design-mcp)](https://www.npmjs.com/package/lanhu-design-mcp) | 蓝湖设计稿读取 + 视觉理解 | 官方 API 结构化图层树；全层级枚举；切图下载； |
 | **[codesign-prd-mcp](./codesign-prd-mcp/)** [![npm](https://img.shields.io/npm/v/codesign-prd-mcp)](https://www.npmjs.com/package/codesign-prd-mcp) | 腾讯 CoDesign 原型 → 结构化 PRD | 一个调用遍历整个需求分组；大文档自动落盘防撑爆上下文；两级缓存，重跑秒回 |
 | **[shimo-mcp](./shimo-mcp/)** [![npm](https://img.shields.io/npm/v/shimo-mcp)](https://www.npmjs.com/package/shimo-mcp) | 石墨表格 → i18n JSON | Cookie 直调官方 values API（零浏览器依赖）；行/列增量取数；列映射配置表适配任意列名 |
+| **[feishu-mcp](./feishu-mcp/)** | 飞书多维表格 → 协作表格记录 | Cookie 直调 Web 接口（零浏览器依赖）；默认跟随视图筛选/排序；字段值规范化（选项/人员/日期/附件）；条件筛选 + 大结果落盘 + 附件下载到本地 |
 
-三者均为 **stdio MCP server**，可被任意支持 MCP 的宿主接入：Claude Code / Cursor / Trae / opencode…
+四者均为 **stdio MCP server**，可被任意支持 MCP 的宿主接入：Claude Code / Cursor / Trae / opencode…
 
 ## 30 秒接入（以 shimo 为例，无需任何 API Key）
 
-三个包都已发布 npm，**无需 clone 仓库**，在项目根 `.mcp.json` 里直接用 npx：
+lanhu / codesign / shimo 三个包已发布 npm，**无需 clone 仓库**，在项目根 `.mcp.json` 里直接用 npx（feishu-mcp 可用本地 `node` 启动，见 [feishu-mcp README](./feishu-mcp/README.md)）：
 
 ```json
 {
@@ -45,7 +46,7 @@
 
 准备 cookie：浏览器登录石墨 → F12 → Network → 复制任意请求的 `Cookie` 头，存进 `SHIMO_COOKIE_FILE` 指向的本地文件。重启 Agent，直接说"把翻译表里 xx 工作表导出成 i18n JSON"即可。✅
 
-> 蓝湖 / CoDesign 的接入见各自目录内 README，每个 README 均含 Claude Code / Codex CLI / OpenCode 三种宿主的完整配置示例。
+> 蓝湖 / CoDesign / 飞书的接入见各自目录内 README，每个 README 均含 Claude Code / Codex CLI / OpenCode 三种宿主的完整配置示例。
 > 想改代码或参与开发：clone 后在子目录 `npm install && npm run build`，把 `command`/`args` 换成 `node` + `/path/to/<server>/dist/index.js`（Windows 写 `C:/path/to/...`，正斜杠免转义）即可。
 
 ## 共同设计理念
